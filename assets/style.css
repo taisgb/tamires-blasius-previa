@@ -174,3 +174,23 @@ body{background-color:var(--cream);background-image:var(--paper-grain);backgroun
 @media(prefers-reduced-motion:reduce){
   .btn,.nav-inner,.floating{transition:none!important}
 }
+/* Enquadramentos — preserva a proporção das fotografias */
+/* O rosto na hero está no terço esquerdo da fotografia quadrada.
+   A máscara termina antes do rosto e o topo não é recortado. */
+.hero-photo{inset:clamp(58px,4.3vw,82px) 0 0 46%;mask-image:linear-gradient(90deg,transparent 0%,#000 18%),linear-gradient(180deg,transparent,#000 30px);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%),linear-gradient(180deg,transparent,#000 30px);mask-composite:intersect;-webkit-mask-composite:source-in}
+.hero-photo img{object-fit:cover;object-position:50% 0%}
+.about .portrait img{aspect-ratio:4/5;object-position:center top}
+.treatment-photo img{aspect-ratio:701/843;object-position:center top}
+.regen-photo img{aspect-ratio:4/5;object-position:center top}
+.mature-portrait{max-width:270px;margin-inline:auto}
+.mature-portrait img{aspect-ratio:4/5;object-position:center top;border-radius:45% 45% 8px 8px / 30% 30% 8px 8px}
+.clinic-space .portrait img{aspect-ratio:3/4;object-position:center center}
+.clinic-facade{max-width:400px}
+.clinic-facade img{aspect-ratio:699/684;object-fit:contain;background:#e5cfc2;object-position:center}
+@media(max-width:850px){
+ .hero-photo{inset:auto;height:clamp(340px,88vw,580px);mask-image:linear-gradient(180deg,transparent,#000 10%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%);mask-composite:add;-webkit-mask-composite:source-over}
+ .hero-photo img{object-fit:cover;object-position:center top}
+ .mature-portrait{max-width:240px}
+ .clinic-facade{max-width:360px}
+}
+@media(max-width:520px){.hero-photo{height:clamp(320px,95vw,460px)}}

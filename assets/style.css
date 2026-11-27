@@ -194,3 +194,37 @@ body{background-color:var(--cream);background-image:var(--paper-grain);backgroun
  .clinic-facade{max-width:360px}
 }
 @media(max-width:520px){.hero-photo{height:clamp(320px,95vw,460px)}}
+/* Mobile — alinhamento editorial e molduras */
+@media(max-width:850px){
+  .editorial-about,.treatment-layout,.regenerative-layout,.mature-layout,.results-layout,.visit,.faq,.social-layout,.location .contact-layout{grid-template-columns:minmax(0,1fr)}
+  .editorial-about>*,.treatment-layout>*,.regenerative-layout>*,.mature-layout>*{min-width:0}
+  .about .portrait,.clinic-space .portrait{width:100%;max-width:460px;margin:0 auto;padding:0 9px 0 0}
+  .about .portrait img,.clinic-space .portrait img{display:block;width:100%;height:auto;object-fit:cover}
+  .about .portrait img{aspect-ratio:4/5;object-position:center top}
+  .clinic-space .portrait img{aspect-ratio:3/4}
+  .about .portrait::before,.clinic-space .portrait::before{inset:9px 0 auto 9px;width:calc(100% - 9px);height:auto;aspect-ratio:4/5;background:transparent;box-shadow:none;z-index:-1}
+  .clinic-space .portrait::before{aspect-ratio:3/4}
+  .about .portrait::after,.clinic-space .portrait::after{display:none}
+  .portrait figcaption{margin-top:1.25rem;padding:0;max-width:100%;font-size:.76rem;line-height:1.5;overflow-wrap:break-word}
+  .editorial-about{gap:2.25rem}
+  .about .editorial-curve{display:none}
+  .about::after,.clinic-space::after{opacity:.3}
+  .treatment-photo,.regen-photo{width:calc(100% - 9px);max-width:460px;margin:0 auto 9px 0}
+  .treatment-photo::before{inset:9px -9px -9px 9px;border:1px solid #a9826970;background:none;box-shadow:none}
+  .treatment-photo::after{display:none}
+  .regen-photo::after{inset:9px -9px -9px 9px}
+  .clinic-facade{max-width:100%;width:100%}
+  .about-copy,.regen-copy,.visit-copy{width:100%;min-width:0}
+  .about-copy h2,.regen-copy h2,.clinic-space h2{overflow-wrap:break-word}
+}
+@media(max-width:520px){
+  .about .portrait,.clinic-space .portrait{margin-inline:0}
+  .editorial-about{gap:2rem}
+  .about-copy h2{font-size:clamp(2.3rem,10vw,3rem)}
+  .about-copy .intro{font-size:clamp(1.45rem,6.4vw,1.8rem)}
+  .portrait figcaption{font-size:.73rem}
+  .clinic-facade img{width:100%;height:auto}
+  .nav .brand-wordmark>span{font-size:clamp(1.25rem,5.6vw,1.65rem)}
+  .nav .brand-wordmark small{letter-spacing:.16em}
+  .nav-inner{gap:.55rem}
+}

@@ -254,3 +254,12 @@ body{background-color:var(--cream);background-image:var(--paper-grain);backgroun
 .results-layout:has(>div:only-child){display:block;max-width:820px}
 @media(max-width:850px){.mature-layout{grid-template-columns:minmax(0,1fr);gap:2rem}.mature-details{width:100%;max-width:580px;margin-inline:auto;padding:1rem}.mature-comparison{margin-bottom:1rem}}
 @media(max-width:520px){.mature-details{padding:.8rem}.mature-comparison figcaption{padding:.6rem}.mature-details>p{font-size:1.45rem}}
+/* Comparação — moldura retangular editorial */
+.mature .mature-details{background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
+.mature .mature-comparison{border-radius:8px;overflow:visible;border:1px solid #ad907070;padding:7px;background:#fbf3eb;box-shadow:var(--shadow-contact),var(--shadow-depth);margin:0 0 1.25rem;clip-path:none;mask:none}
+.mature .mature-comparison img{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:3px;clip-path:none;mask:none}
+.mature .mature-comparison::before,.mature .mature-comparison::after{content:none}
+.mature .mature-comparison figcaption{padding:.65rem .25rem .3rem}
+.mature .mature-details>p{padding:.85rem 0;border-bottom:1px solid var(--hairline)}
+.mature .mature-details>p:last-child{border-bottom:0}
+@media(max-width:850px){.mature .mature-details{padding:0;max-width:580px}.mature .mature-comparison{padding:5px}}

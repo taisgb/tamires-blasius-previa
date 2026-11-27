@@ -263,3 +263,53 @@ body{background-color:var(--cream);background-image:var(--paper-grain);backgroun
 .mature .mature-details>p{padding:.85rem 0;border-bottom:1px solid var(--hairline)}
 .mature .mature-details>p:last-child{border-bottom:0}
 @media(max-width:850px){.mature .mature-details{padding:0;max-width:580px}.mature .mature-comparison{padding:5px}}
+/* Movimento editorial — profundidade discreta */
+:root{
+  --ease-editorial:cubic-bezier(.2,.75,.25,1);
+  --depth-editorial:0 2px 5px #61413510,0 15px 26px -15px #61413536,0 36px 72px -34px #61413552;
+}
+.about .portrait img,.treatment-photo img,.regen-photo img,.clinic-space .portrait img,.clinic-facade img,.mature .mature-comparison,.instagram-panel,.location .contact-map{box-shadow:var(--depth-editorial)}
+.about .portrait::before,.treatment-photo::before{transition:translate .95s var(--ease-editorial)}
+.pillars-text .pillar{transition:border-color .35s ease}
+.pillars-text .pillar h2,.pillars-text .pillar p,.pillars-text .pillar a{transition:color .3s ease}
+.text-link,.pillar a{position:relative;text-underline-offset:.28em;transition:color .3s ease,border-color .3s ease}
+.treatment-list article,.mature .mature-details>p{transition:color .35s ease,border-color .35s ease}
+.treatment-list article h3{transition:color .35s ease}
+.faq summary::after{transition:rotate .35s var(--ease-editorial)}
+.faq details[open] summary::after{rotate:180deg}
+.faq details[open] p{animation:faq-unfold .38s var(--ease-editorial) both}
+@keyframes faq-unfold{from{opacity:0;translate:0 -5px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+  .js .reveal{opacity:0;translate:0 24px;transition:opacity .78s var(--ease-editorial),translate .95s var(--ease-editorial);transition-delay:var(--reveal-delay,0ms)}
+  .js .reveal.visible{opacity:1;translate:0 0}
+  .js .reveal-photo{translate:0 16px}
+  .js .reveal-photo.visible{translate:0 0}
+  .js .reveal-photo img,.js .reveal-photo.visible img{clip-path:none;transition:scale 1.2s var(--ease-editorial),box-shadow .5s ease}
+  .js .about .portrait.reveal:not(.visible)::before,.js .treatment-photo.reveal:not(.visible)::before{translate:-7px -7px}
+  .js .mature-details.visible>.mature-comparison{animation:comparison-enter .85s var(--ease-editorial) both}
+  .js .mature-details.visible>p{animation:editorial-rise .7s var(--ease-editorial) both}
+  .js .mature-details.visible>p:nth-of-type(1){animation-delay:.12s}
+  .js .mature-details.visible>p:nth-of-type(2){animation-delay:.20s}
+  .js .mature-details.visible>p:nth-of-type(3){animation-delay:.28s}
+  .js .mature-details.visible>p:nth-of-type(4){animation-delay:.36s}
+  @keyframes editorial-rise{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+  @keyframes comparison-enter{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+  .btn,.floating{transition:transform .32s var(--ease-editorial),box-shadow .32s var(--ease-editorial),background .32s ease}
+  .btn:active,.floating:active{transform:translateY(1px)}
+}
+@media(hover:hover) and (pointer:fine){
+  .pillars-text .pillar:hover{border-color:#ad9070}
+  .pillars-text .pillar:hover h2,.treatment-list article:hover h3{color:#876256}
+  .treatment-list article:hover,.mature .mature-details>p:hover{border-color:#ad9070}
+  .clinic-facade img,.mature .mature-comparison,.instagram-panel,.location .contact-map{transition:box-shadow .45s ease}
+  .clinic-facade:hover img,.mature .mature-comparison:hover,.instagram-panel:hover,.location .contact-map:hover{box-shadow:0 4px 10px #61413516,0 20px 36px -15px #61413540,0 42px 80px -34px #6141354f}
+  .text-link:hover,.pillar a:hover{color:#5c453b;border-color:#ad9070}
+}
+@media(max-width:850px) and (prefers-reduced-motion:no-preference){
+  .js .reveal,.js .reveal-photo{translate:0 12px;transition-duration:.55s,.65s;transition-delay:0ms}
+  .js .reveal.visible,.js .reveal-photo.visible{translate:0 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .js .reveal,.js .reveal-photo{opacity:1!important;translate:none!important;transition:none!important}
+  .js .reveal-photo img{clip-path:none!important;transition:none!important}
+}
